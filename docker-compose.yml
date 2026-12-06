@@ -1,0 +1,18 @@
+services:
+  lan-radar:
+    build: .
+    container_name: lan-device-radar
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LAN_RADAR_DB_PATH: /data/lan_radar.db
+      LAN_RADAR_HOST: 0.0.0.0
+      LAN_RADAR_PORT: 8000
+    volumes:
+      - lan_radar_data:/data
+
+volumes:
+  lan_radar_data:
